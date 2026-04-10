@@ -72,6 +72,9 @@ This is the draft of some future version of the CCS specification.
   [languages](json_format#language), matching the JSON schema.
 - Removed the requirement from the [Contest Control System](ccs)
   specification that submission and clarification IDs are increasing.
+- Added `team_output`, `judge_message`, and `diff` file reference fields
+  to [runs](json_format#runs), allowing run output and validator feedback
+  to be exposed via the API.
 
 ## References
 
