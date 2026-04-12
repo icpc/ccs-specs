@@ -64,6 +64,8 @@ This is the draft of some future version of the CCS specification.
   fields to [teams](json_format#team) for t-shirt color information.
 - Added [clarification category](json_format#clarification-category) object and `category_id`
   property to the [clarifications](json_format#clarification) object.
+- Allow `max_score` to be `null` to represent an unbounded or unknown max 
+  score
 
 ## References
 
