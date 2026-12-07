@@ -72,6 +72,11 @@ This is the draft of some future version of the CCS specification.
   [languages](json_format#language), matching the JSON schema.
 - Removed the requirement from the [Contest Control System](ccs)
   specification that submission and clarification IDs are increasing.
+- Defined contest time in [JSON Format](json_format#json-property-types).
+  The `contest_time` of [submissions](json_format#submission),
+  [clarifications](json_format#clarification) and
+  [commentary](json_format#commentary) is now `null` before the start of the
+  contest.
 
 ## References
 
