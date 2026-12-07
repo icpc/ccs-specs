@@ -72,6 +72,8 @@ This is the draft of some future version of the CCS specification.
   [languages](json_format#language), matching the JSON schema.
 - Removed the requirement from the [Contest Control System](ccs)
   specification that submission and clarification IDs are increasing.
+- Added `region` as a known [group](json_format#group) type, and replaced
+  the "division" examples for groups.
 
 ## References
 
