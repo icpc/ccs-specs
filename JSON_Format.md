@@ -1328,14 +1328,14 @@ Scoreboard of the contest, generated from the other contest objects.
 
 Properties of the scoreboard object:
 
-| Name          | Type    | Description
-| :------------ | :------ | :----------
-| time          | TIME    | Time contained in the [event](#notification) after which this scoreboard was generated. Implementation defined if the event has no associated time.
-| contest\_time | RELTIME | Contest time contained in the associated event. Implementation defined if the event has no associated contest time.
-| state         | object  | Identical data as returned by the [contest state](#contest-state). This is provided here for ease of use and to guarantee the data is synchronized.
-| scoreboard\_type | string  | The `scoreboard_type` of the [contest](#contest). This is provided here so that the scoreboard can be interpreted on its own.
-| problems      | array of problem column objects ? | A list of columns of problems with their associated max scores, one per problem, in the same order as the problems in each row. Required iff contest:scoreboard\_type is `score` or `score-time`.
-| rows          | array of scoreboard row objects   | A list of rows of teams with their associated scores.
+| Name             | Type                              | Description
+| :--------------- | :-------------------------------- | :----------
+| time             | TIME                              | Time contained in the [event](#notification) after which this scoreboard was generated. Implementation defined if the event has no associated time.
+| contest\_time    | RELTIME                           | Contest time contained in the associated event. Implementation defined if the event has no associated contest time.
+| state            | object                            | Identical data as returned by the [contest state](#contest-state). This is provided here for ease of use and to guarantee the data is synchronized.
+| scoreboard\_type | string                            | The `scoreboard_type` of the [contest](#contest). This is provided here so that the scoreboard can be interpreted on its own.
+| problems         | array of problem column objects ? | A list of columns of problems with their associated max scores, one per problem, in the same order as the problems in each row. Required iff contest:scoreboard\_type is `score` or `score-time`.
+| rows             | array of scoreboard row objects   | A list of rows of teams with their associated scores.
 
 The scoreboard `rows` array is sorted according to rank and alphabetical
 on team name within identically ranked teams. Here alphabetical ordering
