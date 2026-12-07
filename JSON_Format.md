@@ -354,7 +354,7 @@ Properties of a contest object:
 | scoreboard\_type             | string          | What type of [scoreboard](#scoreboard) is used for the contest, see [known scoreboard types](#known-scoreboard-types).
 | ruleset                      | string ?        | Identifier of the ruleset that defines how the scoreboard is computed, see [known rulesets](#known-rulesets).
 | main\_scoreboard\_group\_id  | ID ?            | Identifier of the group that represents the main scoreboard. If `null`, the main scoreboard contains all teams (even if there is no group containing all teams).
-| penalty\_time                | RELTIME         | Penalty time for a wrong submission. Only relevant if scoreboard\_type is `pass-fail`.
+| penalty\_time                | RELTIME         | Penalty time for a wrong submission. Required iff ruleset is `icpc`.
 | time\_resolution             | RELTIME ?       | Resolution of the contest time of a submission for scoring purposes. The contest time is rounded down to a multiple of this value, which must be positive. Defaults to `0:01:00`.
 | banner                       | array of FILE ? | Banner for this contest, intended to be an image with a large aspect ratio around 8:1. Only allowed mime types are image/\*.
 | logo                         | array of FILE ? | Logo for this contest, intended to be an image with aspect ratio near 1:1. Only allowed mime types are image/\*.
