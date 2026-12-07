@@ -38,6 +38,9 @@
 					},
 					"required": [ "team_id" ]
 				},
+				"else": {
+					"not": { "required": ["team_id"] }
+				},
 				"required": [ "type" ],
 				"$comment": "ANCHOR_TO_INSERT_REQUIRE_STRICT_PROPERTIES"
 			}
