@@ -72,6 +72,10 @@ This is the draft of some future version of the CCS specification.
   [languages](json_format#language), matching the JSON schema.
 - Removed the requirement from the [Contest Control System](ccs)
   specification that submission and clarification IDs are increasing.
+- Added `manual` to [judgements](json_format#judgement), marking judgements
+  that were assigned manually by a judge. The
+  [World Finals CCS Requirements](wf_requirements) now require a manual
+  override to result in such a judgement.
 
 ## References
 

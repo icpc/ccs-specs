@@ -249,7 +249,9 @@ judgment chosen from among any of the allowed submission judgments as defined
 in [Judge Responses](#judge-responses).
 
 The CCS must require a separate authentication every time a judgment is changed
-manually and all such changes must be logged.
+manually and all such changes must be logged. Each such change must result in a
+new [judgement](json_format#judgement) for the submission with `manual` set to
+`true`.
 
 ### Freezing the Scoreboard
 

@@ -1024,6 +1024,7 @@ Properties of a judgement object:
 | simplified\_judgement\_type\_id | ID ?      | The [simplified verdict](#judgement-type) of this judgement.
 | score                           | number    | Score for this judgement. At least `0` and, if the problem's `max_score` is set, at most `max_score`. Required iff contest:scoreboard\_type is `score`.
 | current                         | boolean ? | `true` if this is the current judgement. Defaults to `true`. At any time, there must be at most one judgement per submission for which this is `true` or unset (and thus defaulting to `true`).
+| manual                          | boolean ? | `true` if this judgement was assigned manually by a judge rather than by automated judging. Defaults to `false`.
 | start\_time                     | TIME      | Absolute time when judgement started.
 | end\_time                       | TIME ?    | Absolute time when judgement completed. Required iff judgement\_type\_id is present.
 | max\_run\_time                  | number ?  | Maximum run time in seconds for any test case. Should be a non-negative integer multiple of `0.001`. The reason for this is to not have rounding ambiguities while still using the natural unit of seconds.
