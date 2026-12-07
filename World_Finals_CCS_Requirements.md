@@ -330,6 +330,12 @@ The *awards* of a team are:
    least two less than the team ranked 12.
 8. `honorable-mention` if the team is not ranked.
 
+Note that the rank defined above is used for the official final results and
+awards. It is not the same as the `rank` of a team in the
+[scoreboard](json_format#scoreboard), which is the position of the team as
+defined in the [Contest Control System](ccs#scoring-data-generation)
+specification.
+
 ### Scoreboard
 
 As required by the [Contest Control System](ccs#scoreboard) base specification,
