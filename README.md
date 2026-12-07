@@ -91,6 +91,9 @@ This is the draft of some future version of the CCS specification.
   the `icpc` ruleset, instead of for `pass-fail` contests.
 - Added `scoreboard_type` to the [scoreboard](json_format#scoreboard), so
   that a scoreboard can be interpreted on its own.
+- Added `subtask_scores` to [judgements](json_format#judgement), and the
+  `best-subtask` and `best-subtask-latest`
+  [rulesets](json_format#known-rulesets) that use them.
 
 ## References
 
