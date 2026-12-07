@@ -68,6 +68,8 @@ This is the draft of some future version of the CCS specification.
   unbounded max score.
 - Added `problems` to [scoreboard](json_format#scoreboard), giving the current
   `max_score` of each problem. Required for `score` contests.
+- Made `compiler` and `runner` optional for
+  [languages](json_format#language), matching the JSON schema.
 
 ## References
 
