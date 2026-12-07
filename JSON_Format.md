@@ -351,7 +351,7 @@ Properties of a contest object:
 | duration                     | RELTIME         | Length of the contest.
 | scoreboard\_freeze\_duration | RELTIME ?       | How long the scoreboard is frozen before the end of the contest. Defaults to `0:00:00`.
 | scoreboard\_thaw\_time       | TIME ?          | The scheduled thaw time of the contest, may be `null` if the thaw time is unknown or not set.
-| scoreboard\_type             | string          | What type of [scoreboard](#scoreboard) is used for the contest. Must be one of `pass-fail`, `score` or `score-time`.
+| scoreboard\_type             | string          | What type of [scoreboard](#scoreboard) is used for the contest, see [known scoreboard types](#known-scoreboard-types).
 | main\_scoreboard\_group\_id  | ID ?            | Identifier of the group that represents the main scoreboard. If `null`, the main scoreboard contains all teams (even if there is no group containing all teams).
 | penalty\_time                | RELTIME         | Penalty time for a wrong submission. Only relevant if scoreboard\_type is `pass-fail`.
 | banner                       | array of FILE ? | Banner for this contest, intended to be an image with a large aspect ratio around 8:1. Only allowed mime types are image/\*.
@@ -1321,6 +1321,16 @@ Properties of a problem data object:
 | solved       | boolean | Required iff contest:scoreboard\_type is `pass-fail`.
 | score        | number  | Required iff contest:scoreboard\_type is `score` or `score-time`.
 | time         | RELTIME | Minutes into the contest when this problem was solved by the team. Required iff `solved=true` or `score>0`.
+
+#### Known scoreboard types
+
+The table below lists the known scoreboard types, and the properties of `score` that are used for each of them.
+
+| Scoreboard type | Properties of score
+| :-------------- | :------------------
+| pass-fail       | `num_solved`, `total_time`, `time`
+| score           | `score`
+| score-time      | `score`, `time`
 
 #### Examples
 
