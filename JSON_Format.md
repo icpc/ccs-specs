@@ -149,7 +149,7 @@ Geographic location objects have the following properties:
 ### Notification
 
 A notification object is used to communicate changes to contest data. It is
-delivered via the [Contest API event feed and webhooks](contest_api#notification-format)
+delivered via the [Contest API event feed and webhooks](contest_api#notifications)
 and stored on disk in the [Contest Package Format](contest_package) as
 `event-feed.ndjson`.
 
@@ -841,7 +841,7 @@ Properties of role objects (ROLE):
 | :---------- | :------- | :----------
 | type        | string   | One of `contestant`, `coach`, `staff`, or `other`.
 | title       | string ? | Title for this role, e.g. "Co-Coach" or "Technical director".
-| team\_id    | ID ?     | [Team](#teams) this role applies to. Required iff `type` is `contestant` or `coach`.
+| team\_id    | ID ?     | [Team](#team) this role applies to. Required iff `type` is `contestant` or `coach`.
 
 #### Examples
 
@@ -863,7 +863,7 @@ Type name: `accounts`
 
 An account used for accessing the contest, as well as information about the
 account currently accessing the API. Note that the
-[Contest API](contest_api#account) also provides a `contests/<id>/account`
+[Contest API](contest_api#endpoints) also provides a `contests/<id>/account`
 endpoint (singular) which returns the account of the currently authenticated
 client; this object does not appear in a Contest Package.
 

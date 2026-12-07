@@ -31,7 +31,7 @@ contest would be needed.
 Object definitions, property types, and the event format specified in the
 [JSON Format](json_format) document are stored in a corresponding
 `<type-name>.json` files.
-Objects can refer to related files using [File references](#file_references)
+Objects can refer to related files using [File references](#file-references)
 are stored in the package as described below.
 A valid package must
 satisfy all [referential integrity](json_format#referential-integrity)

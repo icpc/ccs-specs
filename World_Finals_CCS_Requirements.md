@@ -177,7 +177,7 @@ Time intervals must not overlap.
 
 Note that removing a time interval changes the wall-clock time when the contest
 ends, as the duration of the contest in
-[contest.json](#importing-contest-configuration) is specified in contest time.
+[contest.json](ccs#importing-contest-configuration) is specified in contest time.
 
 Removing the interval between time T<sub>0</sub> and T<sub>1</sub>, where
 T<sub>0</sub> ≤ T<sub>1</sub>, means that all submissions received between
@@ -267,7 +267,7 @@ specification, the CCS MUST support finalizing the contest. In addition, the
 following World Finals-specific requirements apply.
 
 After validating that the [Scoreboard](contest_api#scoreboard) and
-[Awards](contest_api#awards) endpoints contain the correct results,
+[Awards](json_format#award) endpoints contain the correct results,
 the admin MAY finalize the contest.
 These endpoints MUST be compared with the ones exposed by the
 [Shadow CCS](ccs#shadow-mode) and SHOULD also be manually sanity checked before
@@ -439,7 +439,7 @@ consistent with (at least) the following return from the `/access` endpoint:
 
 Furthermore, the CCS MUST satisfy the following:
 
-- It MUST publish [run](contest_api#runs) objects in real-time, so that
+- It MUST publish [run](json_format#run) objects in real-time, so that
   ICPC-Live can track and publish judging progress.
 
 #### Access Restrictions
@@ -478,7 +478,7 @@ As required by the [Contest Control System](ccs#results-data-files) base
 specification, the CCS MUST be capable of producing results data after the
 contest has ended. For World Finals use, the CCS MUST be capable of generating
 at least the following awards (via the `awards.json` file or the
-[Awards](contest_api#awards) endpoint):
+[Awards](json_format#award) endpoint):
 
 - `winner`
 - `gold-medal`
@@ -493,7 +493,7 @@ The CCS does not have to be able to make them available during the contest.
 
 See [Scoring Data Generation](#scoring-data-generation) for details on how the
 awards must be calculated, and the list of
-[known awards](contest_api#known-awards) for additional comments.
+[known awards](json_format#known-awards) for additional comments.
 
 ## Documentation Requirements
 
