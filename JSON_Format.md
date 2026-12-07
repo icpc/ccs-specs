@@ -1333,6 +1333,7 @@ Properties of the scoreboard object:
 | time          | TIME    | Time contained in the [event](#notification) after which this scoreboard was generated. Implementation defined if the event has no associated time.
 | contest\_time | RELTIME | Contest time contained in the associated event. Implementation defined if the event has no associated contest time.
 | state         | object  | Identical data as returned by the [contest state](#contest-state). This is provided here for ease of use and to guarantee the data is synchronized.
+| scoreboard\_type | string  | The `scoreboard_type` of the [contest](#contest). This is provided here so that the scoreboard can be interpreted on its own.
 | problems      | array of problem column objects ? | A list of columns of problems with their associated max scores, one per problem, in the same order as the problems in each row. Required iff contest:scoreboard\_type is `score` or `score-time`.
 | rows          | array of scoreboard row objects   | A list of rows of teams with their associated scores.
 
@@ -1398,6 +1399,7 @@ How teams are ranked is defined by the [ruleset](#known-rulesets) of the contest
     "finalized": null,
     "end_of_updates": null
   },
+  "scoreboard_type": "pass-fail",
   "rows": [
     {"rank":1,"team_id":"123","score":{"num_solved":3,"total_time":"5:40:00","time":"3:25:00"},"problems":[
       {"problem_id":"1","num_judged":3,"num_pending":1,"solved":false},
@@ -1422,6 +1424,7 @@ How teams are ranked is defined by the [ruleset](#known-rulesets) of the contest
     "finalized": null,
     "end_of_updates": null
   },
+  "scoreboard_type": "score-time",
   "problems": [
     {"problem_id":"1","max_score":100},
     {"problem_id":"2","max_score":100},
