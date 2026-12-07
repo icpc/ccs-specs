@@ -72,6 +72,8 @@ This is the draft of some future version of the CCS specification.
   [languages](json_format#language), matching the JSON schema.
 - Removed the requirement from the [Contest Control System](ccs)
   specification that submission and clarification IDs are increasing.
+- Specified in the [Contest Control System](ccs) specification what the
+  memory limit applies to.
 
 ## References
 
