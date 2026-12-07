@@ -380,6 +380,8 @@ Otherwise, `scoreboard_type` must be the scoreboard type listed for the ruleset.
 | icpc        | pass-fail       | Teams are ranked by number of problems solved, then by penalty time.
 | best        | score           | Teams are ranked by the sum of their best scores on each problem.
 | best-latest | score-time      | As `best`, with ties broken by the time of the last score increase.
+| best-subtask | score           | As `best`, but with the best score taken for each subtask.
+| best-subtask-latest | score-time      | As `best-subtask`, with ties broken by the time of the last score increase.
 
 The following applies to all known rulesets:
 
@@ -415,6 +417,14 @@ The `best-latest` ruleset is the same as `best`, except that:
 
 1. For each team, `time` is the scoring time of the last submission that increased its `score`, if any.
 2. Teams are ranked by `score` (descending), then by `time` (ascending).
+
+The `best-subtask` ruleset is the same as `best`, except that:
+
+1. The `score` of each judgement must be the sum of its `subtask_scores`.
+   A judgement without `subtask_scores` has score 0 on every subtask.
+2. The score of a team on a problem is the sum, over the subtasks of the problem, of the highest score of its submissions on that subtask.
+
+The `best-subtask-latest` ruleset is the same as `best-subtask`, with `time` and ranking as in `best-latest`.
 
 #### Examples
 
@@ -1074,6 +1084,7 @@ Properties of a judgement object:
 | judgement\_type\_id             | ID ?      | The [verdict](#judgement-type) of this judgement.
 | simplified\_judgement\_type\_id | ID ?      | The [simplified verdict](#judgement-type) of this judgement.
 | score                           | number    | Score for this judgement. At least `0` and, if the problem's `max_score` is set, at most `max_score`. Required iff contest:scoreboard\_type is `score` or `score-time`.
+| subtask\_scores                 | array of number ? | Scores of this judgement for each subtask of the problem, in the order of the subtasks. These typically correspond to the top-level test groups of the problem package. All judgements for the same problem must have the same number of subtask scores. Required iff contest:ruleset is `best-subtask` or `best-subtask-latest`, unless the submission has no subtask results.
 | current                         | boolean ? | `true` if this is the current judgement. Defaults to `true`. At any time, there must be at most one judgement per submission for which this is `true` or unset (and thus defaulting to `true`).
 | start\_time                     | TIME      | Absolute time when judgement started.
 | end\_time                       | TIME ?    | Absolute time when judgement completed. Required iff judgement\_type\_id is present.
