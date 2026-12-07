@@ -352,6 +352,7 @@ Properties of a contest object:
 | scoreboard\_freeze\_duration | RELTIME ?       | How long the scoreboard is frozen before the end of the contest. Defaults to `0:00:00`.
 | scoreboard\_thaw\_time       | TIME ?          | The scheduled thaw time of the contest, may be `null` if the thaw time is unknown or not set.
 | scoreboard\_type             | string          | What type of [scoreboard](#scoreboard) is used for the contest, see [known scoreboard types](#known-scoreboard-types).
+| ruleset                      | string ?        | Identifier of the ruleset that defines how the scoreboard is computed, see [known rulesets](#known-rulesets).
 | main\_scoreboard\_group\_id  | ID ?            | Identifier of the group that represents the main scoreboard. If `null`, the main scoreboard contains all teams (even if there is no group containing all teams).
 | penalty\_time                | RELTIME         | Penalty time for a wrong submission. Only relevant if scoreboard\_type is `pass-fail`.
 | time\_resolution             | RELTIME ?       | Resolution of the contest time of a submission for scoring purposes. The contest time is rounded down to a multiple of this value, which must be positive. Defaults to `0:01:00`.
@@ -367,6 +368,54 @@ The `countdown_pause_time` may be changed to indicate the approximate delay unti
 Countdown is resumed by setting a new `start_time` and resetting
 `countdown_pause_time` to `null`.
 
+#### Known rulesets
+
+The list below contains standardized identifiers for known rulesets.
+A ruleset defines how the [scoreboard](#scoreboard) is computed from the submissions and judgements of the contest, including how teams are ranked.
+If the rules of the contest do not match any known ruleset, `ruleset` should be `null`.
+Otherwise, `scoreboard_type` must be the scoreboard type listed for the ruleset.
+
+| ID          | Scoreboard type | Description
+| :---------- | :-------------- | :----------
+| icpc        | pass-fail       | Teams are ranked by number of problems solved, then by penalty time.
+| best        | score           | Teams are ranked by the sum of their best scores on each problem.
+| best-latest | score-time      | As `best`, with ties broken by the time of the last score increase.
+
+The following applies to all known rulesets:
+
+- The _scoring time_ of a submission is its `contest_time`, rounded down to a multiple of contest:time\_resolution.
+- A submission is _pending_ if it has no current judgement with a judgement type, or if that judgement type is Judging Error (`JE`).
+  On a frozen scoreboard, all submissions made after the scoreboard freeze are also pending.
+  Pending submissions have no effect on scores and ranks.
+- Teams that are tied have the same rank, and a suitable number of subsequent ranks are left empty.
+  For example, if four teams are tied for rank 17, no team has rank 18, 19 or 20.
+
+In the `icpc` ruleset:
+
+1. A team has _solved_ a problem if it has a submission on that problem whose current judgement has a judgement type for which `solved` is `true`.
+   The time of the team on the problem is the scoring time of the first such submission.
+2. The _penalty time_ of a team on a problem that it has solved is its time on the problem,
+   plus contest:penalty\_time for each submission by the team on that problem that was made before that first submission,
+   and whose current judgement has a judgement type for which `penalty` is `true`.
+   The penalty time on a problem that the team has not solved is 0.
+3. For each team, `num_solved` is the number of problems it has solved,
+   `total_time` is the sum of its penalty times on all problems,
+   and `time` is the latest of its times on the problems it has solved, if any.
+4. Teams are ranked by `num_solved` (descending), then by `total_time` (ascending), then by `time` (ascending).
+
+In the `best` ruleset:
+
+1. The score of a submission is the `score` of its current judgement.
+2. The score of a team on a problem is the highest score of its submissions on that problem, or 0 if it has none.
+   The time of the team on the problem is the scoring time of the last submission that increased its score on that problem, if any.
+3. For each team, `score` is the sum of its scores on all problems.
+4. Teams are ranked by `score` (descending).
+
+The `best-latest` ruleset is the same as `best`, except that:
+
+1. For each team, `time` is the scoring time of the last submission that increased its `score`, if any.
+2. Teams are ranked by `score` (descending), then by `time` (ascending).
+
 #### Examples
 
 ```json
@@ -378,6 +427,7 @@ Countdown is resumed by setting a new `start_time` and resetting
    "duration": "5:00:00",
    "scoreboard_freeze_duration": "1:00:00",
    "scoreboard_type": "pass-fail",
+   "ruleset": "icpc",
    "penalty_time": "0:20:00",
    "banner": [{
        "href": "https://example.com/api/contests/wf2014/banner",
@@ -1321,11 +1371,12 @@ Properties of a problem data object:
 | num\_pending | integer | Number of pending submissions (either queued or due to freeze).
 | solved       | boolean | Required iff contest:scoreboard\_type is `pass-fail`.
 | score        | number  | Required iff contest:scoreboard\_type is `score` or `score-time`.
-| time         | RELTIME | Minutes into the contest when this problem was solved by the team. Required iff `solved=true` or `score>0`.
+| time         | RELTIME | Contest time when this problem was solved by the team, or of the last score increase on this problem. Required iff `solved=true` or `score>0`.
 
 #### Known scoreboard types
 
 The table below lists the known scoreboard types, and the properties of `score` that are used for each of them.
+How teams are ranked is defined by the [ruleset](#known-rulesets) of the contest.
 
 | Scoreboard type | Properties of score
 | :-------------- | :------------------
