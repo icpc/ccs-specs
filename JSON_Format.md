@@ -711,9 +711,9 @@ The list below contains standardized identifiers for known group
 types. These identifiers should be used when the purpose
 of a group matches.
 
-| Type  | Description
-| :---- | :----------
-| site  | A physical location where teams are competing, e.g. "Lund University". Teams generally should not be in more than one group of this type.
+| Type   | Description
+| :----- | :----------
+| site   | A physical location where teams are competing, e.g. "Lund University". Teams generally should not be in more than one group of this type.
 | region | A geographic region that teams represent, e.g. the super regions at the World Finals. Teams generally should not be in more than one group of this type.
 
 #### Examples
