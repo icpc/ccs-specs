@@ -113,12 +113,8 @@ encrypted.
 ### Timestamps and IDs
 
 A timestamp and an ID are assigned to submissions
-and clarification requests at the time they enter the system. The following
-constraints must be enforced by the CCS:
-
-- Submissions received earlier MUST have a lower ID than submissions received
-  later. The same holds for the IDs of clarification requests.
-- Timestamps MUST have at least second granularity.
+and clarification requests at the time they enter the system.
+Timestamps MUST have at least second granularity.
 
 ## Contest Configuration
 
