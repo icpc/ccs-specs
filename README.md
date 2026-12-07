@@ -72,6 +72,28 @@ This is the draft of some future version of the CCS specification.
   [languages](json_format#language), matching the JSON schema.
 - Removed the requirement from the [Contest Control System](ccs)
   specification that submission and clarification IDs are increasing.
+- Added `score-time` as a `scoreboard_type` for
+  [contests](json_format#contest) where ties in score are broken by time,
+  and added a list of
+  [known scoreboard types](json_format#known-scoreboard-types). The
+  `score.time` property of the [scoreboard](json_format#scoreboard) is now
+  only used in `pass-fail` and `score-time` contests.
+- Added `ruleset` to [contests](json_format#contest), identifying how the
+  scoreboard is computed and how teams are ranked, with a list of
+  [known rulesets](json_format#known-rulesets).
+- Moved the scoring rules from the [Contest Control System](ccs)
+  specification to the definition of the `icpc`
+  [ruleset](json_format#known-rulesets). The Contest Control System
+  specification now refers to that ruleset.
+- Added `time_resolution` to [contests](json_format#contest), specifying the
+  resolution of the contest time of submissions for scoring purposes.
+- The `penalty_time` of [contests](json_format#contest) is now required for
+  the `icpc` ruleset, instead of for `pass-fail` contests.
+- Added `scoreboard_type` to the [scoreboard](json_format#scoreboard), so
+  that a scoreboard can be interpreted on its own.
+- Added `subtask_scores` to [judgements](json_format#judgement), and the
+  `best-subtask` and `best-subtask-latest`
+  [rulesets](json_format#known-rulesets) that use them.
 
 ## References
 

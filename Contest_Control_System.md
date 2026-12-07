@@ -584,24 +584,24 @@ produce feedback files of their own choosing.
 ### Scoring Data Generation
 
 The CCS MUST be capable of automatically generating up-to-date scoring data
-according to the following:
+according to the `icpc` [ruleset](json_format#known-rulesets), with
+`time_resolution` set to one minute. The terms used in this document are
+defined in terms of that ruleset as follows:
 
-1. For purposes of scoring, the *contest time of a submission* is the number of
-   minutes elapsed from the beginning of the contest when the submission was
-   made, skipping removed time intervals if specified (see
+1. For purposes of scoring, the *contest time of a submission* is the scoring
+   time of the submission. That is, the number of minutes elapsed from the
+   beginning of the contest when the submission was made, skipping removed
+   time intervals if specified (see
    [Removing Time Intervals](#removing-time-intervals)). This is rounded *down*
    to the nearest minute, so 59.99 seconds is 0 minutes.
-2. The *contest time that a team solved a problem* is the contest time of the
-   team's first accepted submission to that problem.
-3. A team's *penalty time on a problem* is the contest time that the team
-   solved the problem, plus *penaltytime* (from
-   [contest.json](#importing-contest-configuration)) minutes for each previous
-   submission rejected with a judgement that causes penalty time, by that team
-   on that problem, or 0 if the team has not solved the problem.
-4. A team's *total penalty time* is the sum of the penalty times for all
-   problems plus any judge added penalty time.
-5. A team's *last accepted submission* is the contest time of the problem that
-   the team solved last.
+2. The *contest time that a team solved a problem* is the time of the team on
+   that problem, that is, the scoring time of the team's first accepted
+   submission on that problem.
+3. A team's *penalty time on a problem* is the penalty time of the team on
+   that problem.
+4. A team's *total penalty time* is the `total_time` of the team, plus any
+   judge added penalty time (see [Adding Penalty Time](#adding-penalty-time)).
+5. A team's *last accepted submission* is the `time` of the team.
 6. The *position* of a team is determined by sorting the teams first by number
    of problems solved (descending), then within that by total penalty time
    (ascending), then within that by last accepted submission (ascending).
@@ -613,6 +613,10 @@ position and positions 18, 19 and 20 are unoccupied.
 
 A submission is pending judgement if it has no judgement or if the judgement
 is **Judging Error**. Pending judgements have no effect on scoring.
+
+Note that the position of a team as defined here is what the
+[JSON Format](json_format#scoreboard) calls rank: the `rank` of a team in the
+scoreboard is its position.
 
 ### Scoreboard
 

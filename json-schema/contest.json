@@ -14,8 +14,15 @@
 		"duration": { "$ref": "common.json#/posreltime" },
 		"scoreboard_freeze_duration": { "$ref": "common.json#/posreltimeornull" },
 		"scoreboard_thaw_time": { "$ref": "common.json#/abstimeornull" },
-		"scoreboard_type": { "enum": ["pass-fail", "score"] },
+		"scoreboard_type": { "enum": ["pass-fail", "score", "score-time"] },
+		"ruleset": {
+			"oneOf": [
+				{ "enum": [ "icpc", "best", "best-latest", "best-subtask", "best-subtask-latest" ] },
+				{ "type": "null" }
+			]
+		},
 		"penalty_time":	{ "$ref": "common.json#/posreltime" },
+		"time_resolution": { "$ref": "common.json#/posreltimeornull" },
 		"banner": { "$ref": "common.json#/imagerefsornull" },
 		"logo": { "$ref": "common.json#/imagerefsornull" },
 		"location": { "$ref": "common.json#/locationornull" }
@@ -27,30 +34,15 @@
 		},
 		"required": ["start_time", "countdown_pause_time"]
 	},
-	"allOf": [
-		{
-			"if": {
-				"properties": {
-					"scoreboard_type": { "const": "pass-fail" }
-				},
-				"required": ["scoreboard_type"]
-			},
-			"then": {
-				"required": ["penalty_time"]
-			}
+	"if": {
+		"properties": {
+			"ruleset": { "const": "icpc" }
 		},
-		{
-			"if": {
-				"properties": {
-					"scoreboard_type": { "const": "score" }
-				},
-				"required": ["scoreboard_type"]
-			},
-			"then": {
-				"not": { "required": ["penalty_time"] }
-			}
-		}
-	],
+		"required": ["ruleset"]
+	},
+	"then": {
+		"required": ["penalty_time"]
+	},
 	"required": ["id", "name", "duration", "scoreboard_type"],
 	"$comment": "ANCHOR_TO_INSERT_REQUIRE_STRICT_PROPERTIES"
 }
