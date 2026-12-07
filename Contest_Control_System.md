@@ -595,7 +595,8 @@ defined in terms of that ruleset as follows:
    [Removing Time Intervals](#removing-time-intervals)). This is rounded *down*
    to the nearest minute, so 59.99 seconds is 0 minutes.
 2. The *contest time that a team solved a problem* is the time of the team on
-   that problem.
+   that problem, that is, the scoring time of the team's first accepted
+   submission on that problem.
 3. A team's *penalty time on a problem* is the penalty time of the team on
    that problem.
 4. A team's *total penalty time* is the `total_time` of the team, plus any
