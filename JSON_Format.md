@@ -1070,7 +1070,7 @@ Properties of a run object:
 | score               | number ?| Score for this run. Only applicable when contest:scoreboard\_type is `score`. The meaning of this score is problem dependent; do not assume the final submission score is the minimum, maximum, or sum of the run scores. Note that a per-run score is not well-defined for most runs of most problems. Servers should omit `score` when it is not meaningful for the given problem.
 | team\_output        | array of FILE ? | Output produced by the team's submission for this run. Standard output has filename `stdout` and standard error has filename `stderr`; any other file written by the submission has the filename it was written as.
 | judge\_message      | array of FILE ? | Feedback message produced by the output validator for this run. At most one file.
-| diff                | array of FILE ? | A representation of the differences between the team's output and the expected output for this run, intended for human consumption. At most one file. The format is not specified, but should be indicated by the mime type, e.g. `text/x-diff` for a unified diff.
+| diff                | array of FILE ? | A representation of the differences between the team's output and the expected output for this run, intended for human consumption. At most one file. The format is not specified, but should be indicated by the mime type, for example `text/x-diff` for a unified diff.
 
 #### Examples
 
