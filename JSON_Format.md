@@ -375,12 +375,12 @@ A ruleset defines how the [scoreboard](#scoreboard) is computed from the submiss
 If the rules of the contest do not match any known ruleset, `ruleset` should be `null`.
 Otherwise, `scoreboard_type` must be the scoreboard type listed for the ruleset.
 
-| ID          | Scoreboard type | Description
-| :---------- | :-------------- | :----------
-| icpc        | pass-fail       | Teams are ranked by number of problems solved, then by penalty time.
-| best        | score           | Teams are ranked by the sum of their best scores on each problem.
-| best-latest | score-time      | As `best`, with ties broken by the time of the last score increase.
-| best-subtask | score           | As `best`, but with the best score taken for each subtask.
+| ID                  | Scoreboard type | Description
+| :------------------ | :-------------- | :----------
+| icpc                | pass-fail       | Teams are ranked by number of problems solved, then by penalty time.
+| best                | score           | Teams are ranked by the sum of their best scores on each problem.
+| best-latest         | score-time      | As `best`, with ties broken by the time of the last score increase.
+| best-subtask        | score           | As `best`, but with the best score taken for each subtask.
 | best-subtask-latest | score-time      | As `best-subtask`, with ties broken by the time of the last score increase.
 
 The following applies to all known rulesets:
