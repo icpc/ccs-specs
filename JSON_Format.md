@@ -678,8 +678,7 @@ Properties of a problem object:
 
 Type name: `groups`
 
-A grouping of teams. At the World Finals these are the super regions; at other contests these
-may be the different sites or types of teams.
+A grouping of teams.
 
 Teams may belong to multiple groups. For instance, there may be a group for each site, a group for
 university teams, a group for corporate teams, and a group for ICPC-eligible teams. Teams could
@@ -688,6 +687,7 @@ When there are different kinds of groups for different purposes (e.g. sites vs r
 group or set of groups should have a different type property
 (e.g. `"type":"site"` and `"type":"role"`).
 
+Every group implicitly has a [group scoreboard](contest_api#group-scoreboard), containing only the teams in the group.
 Groups must exist for any combination of teams that must be ranked on a
 [group scoreboard](contest_api#group-scoreboard), which means groups may be created for combinations of
 other groups. For instance, if there is a requirement to show a scoreboard for teams in each of `R`
