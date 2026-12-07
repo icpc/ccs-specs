@@ -380,7 +380,7 @@ Otherwise, `scoreboard_type` must be the scoreboard type listed for the ruleset.
 | icpc                | pass-fail       | Teams are ranked by number of problems solved, then by penalty time.
 | best                | score           | Teams are ranked by the sum, over all problems, of the best score of any submission on that problem.
 | best-latest         | score-time      | As `best`, with ties broken by the time of the last score increase.
-| best-subtask        | score           | As `best`, but with the best score taken for each subtask.
+| best-subtask        | score           | As `best`, but the score on a problem is the sum, over its subtasks, of the best score of any submission on that subtask.
 | best-subtask-latest | score-time      | As `best-subtask`, with ties broken by the time of the last score increase.
 
 The following applies to all known rulesets:
