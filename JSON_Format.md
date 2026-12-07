@@ -657,7 +657,7 @@ Properties of a problem object:
 | output\_limit     | integer         | Limit in MiB on what the submission can write both to `stdout` and `stderr`. If a submission produces more output, a CCS should fail the submission or ignore output beyond this limit.
 | code\_limit       | integer         | Limit in KiB on submissions for this problem. Submissions that are larger should be rejected by a CCS.
 | test\_data\_count | integer         | Number of test data sets.
-| max\_score        | number ?        | Maximum possible score, or `null` if the score is unbounded. This value is static; see [scoreboard](#scoreboard) for the current maximum. Required iff contest:scoreboard\_type is `score`.
+| max\_score        | number ?        | Maximum possible score, if the problem has one. If not set, the score is unbounded. This value is static; see [scoreboard](#scoreboard) for the current maximum. Only relevant if contest:scoreboard\_type is `score`.
 | package           | array of FILE ? | [Problem package](https://www.kattis.com/problem-package-format/). Expected mime type is application/zip. Only exactly one package is allowed. Not expected to actually contain href for package during the contest, but used for configuration and archiving.
 | statement         | array of FILE ? | Problem statement. Expected mime type is application/pdf.
 | attachments       | array of FILE ? | Problem attachments. These are files made available to teams other than the problem statement and sample test data. Filenames are expected to match the filename mentioned in the problem statement, if any.
@@ -1022,7 +1022,7 @@ Properties of a judgement object:
 | submission\_id                  | ID        | Identifier of the [submission](#submission) judged.
 | judgement\_type\_id             | ID ?      | The [verdict](#judgement-type) of this judgement.
 | simplified\_judgement\_type\_id | ID ?      | The [simplified verdict](#judgement-type) of this judgement.
-| score                           | number    | Score for this judgement. At least `0` and, if the problem's `max_score` is not `null`, at most `max_score`. Required iff contest:scoreboard\_type is `score`.
+| score                           | number    | Score for this judgement. At least `0` and, if the problem's `max_score` is set, at most `max_score`. Required iff contest:scoreboard\_type is `score`.
 | current                         | boolean ? | `true` if this is the current judgement. Defaults to `true`. At any time, there must be at most one judgement per submission for which this is `true` or unset (and thus defaulting to `true`).
 | start\_time                     | TIME      | Absolute time when judgement started.
 | end\_time                       | TIME ?    | Absolute time when judgement completed. Required iff judgement\_type\_id is present.
@@ -1296,7 +1296,7 @@ Properties of a problem column object:
 | Name        | Type   | Description
 | :---------- | :----- | :----------
 | problem\_id | ID     | Identifier of the [problem](#problem).
-| max\_score  | number | Maximum score for the problem at the time of this scoreboard. Typically used to determine scoreboard cell color. Must be equal to problem:max\_score if that is not `null`; otherwise implementation defined, but must be at least the highest score any team has for the problem in this scoreboard.
+| max\_score  | number | Maximum score for the problem at the time of this scoreboard. Typically used to determine scoreboard cell color. Must be equal to problem:max\_score if that is set; otherwise implementation defined, but must be at least the highest score any team has for the problem in this scoreboard.
 
 Properties of a scoreboard row object:
 
