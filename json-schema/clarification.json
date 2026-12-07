@@ -13,7 +13,7 @@
 		"problem_id": { "$ref": "common.json#/identifierornull" },
 		"text": { "type": "string" },
 		"time": { "$ref": "common.json#/abstime" },
-		"contest_time": { "$ref": "common.json#/reltime" }
+		"contest_time": { "$ref": "common.json#/reltimeornull" }
 	},
 	"not": {
 		"properties": {
@@ -22,6 +22,6 @@
 		},
 		"required": ["from_team_id", "to_team_id"]
 	},
-	"required": ["id", "text", "time", "contest_time"],
+	"required": ["id", "text", "time"],
 	"$comment": "ANCHOR_TO_INSERT_REQUIRE_STRICT_PROPERTIES"
 }

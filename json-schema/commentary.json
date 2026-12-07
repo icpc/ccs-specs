@@ -8,7 +8,7 @@
 	"properties": {
 		"id": { "$ref": "common.json#/identifier" },
 		"time": { "$ref": "common.json#/abstime" },
-		"contest_time": { "$ref": "common.json#/reltime" },
+		"contest_time": { "$ref": "common.json#/reltimeornull" },
 		"message": { "type": "string" },
 		"tags": {
 			"type": "array",
@@ -20,6 +20,6 @@
 		"problem_ids": { "$ref": "common.json#/identifiersornull" },
 		"submission_ids": { "$ref": "common.json#/identifiersornull" }
 	},
-	"required": ["id", "time", "contest_time", "message", "tags"],
+	"required": ["id", "time", "message", "tags"],
 	"$comment": "ANCHOR_TO_INSERT_REQUIRE_STRICT_PROPERTIES"
 }
