@@ -45,25 +45,25 @@ This is the draft of some future version of the CCS specification.
   "Problems" to "Problem"), renamed "File" to "File reference" and
   "Notification object" to "Notification", and updated all cross-references
   accordingly.
-- Added `score` field to [runs](json_format#runs) for scoring contests,
+- Added `score` field to [runs](json_format#run) for scoring contests,
   with a note that per-run scores are not well-defined for most problems.
-- Restructured the `role` field on [persons](json_format#persons) into a
+- Restructured the `role` field on [persons](json_format#person) into a
   `roles` array of objects, each with a `type`, optional `title`, and
   optional `team_id`, to support persons with multiple roles.
-- Added `coach` as a supported [account](json_format#accounts) type.
+- Added `coach` as a supported [account](json_format#account) type.
 - Added `desktop` and `webcam` as known [file reference](json_format#file-reference)
   tags.
 - Added `removed_intervals` to the [contest state](json_format#contest-state)
   object, allowing time intervals to be marked as disregarded for scoring
   purposes. Intervals must be non-overlapping and sorted by start time.
-- Removed `contest_time` from [judgements](json_format#judgements) and
-  [runs](json_format#runs), as these values are not meaningful for scoring
+- Removed `contest_time` from [judgements](json_format#judgement) and
+  [runs](json_format#run), as these values are not meaningful for scoring
   and would require unnecessary resending of objects when removed intervals
   change.
 - Added `primary_rgb`, `primary_color`, `secondary_rgb`, and `secondary_color`
-  fields to [teams](json_format#teams) for t-shirt color information.
-- Added [clarification category](#clarification-category) object and `category_id`
-  property to the [clarifications](#clarification) object.
+  fields to [teams](json_format#team) for t-shirt color information.
+- Added [clarification category](json_format#clarification-category) object and `category_id`
+  property to the [clarifications](json_format#clarification) object.
 
 ## References
 

@@ -281,7 +281,7 @@ are mentioned below.
 
 The endpoints can be categorized into 4 types as follows:
 
-- Metadata: [api](#api-information), [access](#access)
+- Metadata: [api](json_format#api-information), [access](#access)
 - Configuration: accounts, contests, judgement-types, languages, problems,
   groups, organizations, persons, teams, clarification-categories;
 - Live data: state, submissions, judgements, runs, clarifications, awards,
@@ -317,7 +317,7 @@ are singular nouns and indeed contain only a single object.
 
 ### Required and optional endpoints
 
-The only required endpoints are metadata: [api](#api-information) and [access](#access).
+The only required endpoints are metadata: [api](json_format#api-information) and [access](#access).
 The only requirements for properties are that collections must have
 an `id` property.
 [Referential integrity](#referential-integrity) must also be kept

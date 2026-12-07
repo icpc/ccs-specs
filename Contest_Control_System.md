@@ -271,7 +271,7 @@ the current (updated) scoreboard as well as the frozen scoreboard.
 
 Finalizing is the procedure to authorize the final results at the end of a
 contest. When the contest has been finalized the
-[contest state](contest_api#contest-state) endpoint will be updated to reflect
+[contest state](json_format#contest-state) endpoint will be updated to reflect
 this.
 
 When the contest is over but not finalized, all scoreboards MUST show a warning
