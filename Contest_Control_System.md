@@ -472,7 +472,7 @@ incoming submission, and for each such submission must automatically:
        the submission may consume (to safeguard against submissions which spend
        a long time without using CPU time by e.g., sleeping).
      - The memory limit gives a restriction on the total amount of memory that
-       the submission may use at any time, per test case. The intent is to
+       the submission may use at any time. The intent is to
        emulate a machine with that amount of memory, which the submission does
        not share with anything else. The entire submission, including its
        runtime environment (for example the Java virtual machine or the Python
