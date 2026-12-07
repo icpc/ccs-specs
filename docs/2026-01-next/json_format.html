@@ -426,7 +426,7 @@ are positive and represent the correct aspect ratio.</p>
 </code></pre>
 <h3 id="notification">Notification</h3>
 <p>A notification object is used to communicate changes to contest data. It is
-delivered via the <a href="contest_api.html#notification-format">Contest API event feed and webhooks</a>
+delivered via the <a href="contest_api.html#notifications">Contest API event feed and webhooks</a>
 and stored on disk in the <a href="contest_package.html">Contest Package Format</a> as
 <code>event-feed.ndjson</code>.</p>
 <p>The general format for notification objects is:</p>
@@ -1216,12 +1216,12 @@ for any judgement type), all judgement types are original only.</p>
 </tr>
 <tr>
 <td style="text-align: left;">compiler</td>
-<td style="text-align: left;">Command object</td>
+<td style="text-align: left;">Command object ?</td>
 <td style="text-align: left;">Command used for compiling submissions.</td>
 </tr>
 <tr>
 <td style="text-align: left;">runner</td>
-<td style="text-align: left;">Command object</td>
+<td style="text-align: left;">Command object ?</td>
 <td style="text-align: left;">Command used for running submissions. Relevant e.g. for interpreted languages and languages running on a VM.</td>
 </tr>
 </tbody>
@@ -1499,8 +1499,8 @@ version of C++.</p>
 </tr>
 <tr>
 <td style="text-align: left;">max_score</td>
-<td style="text-align: left;">number</td>
-<td style="text-align: left;">Maximum score. Typically used to determine scoreboard cell color. Required iff contest:scoreboard_type is <code>score</code>.</td>
+<td style="text-align: left;">number ?</td>
+<td style="text-align: left;">Maximum possible score, if the problem has a fixed maximum. If not set, the score is unbounded. Only relevant if contest:scoreboard_type is <code>score</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;">package</td>
@@ -1920,7 +1920,7 @@ universities.</p>
 <tr>
 <td style="text-align: left;">team_id</td>
 <td style="text-align: left;">ID ?</td>
-<td style="text-align: left;"><a href="#teams">Team</a> this role applies to. Required iff <code>type</code> is <code>contestant</code> or <code>coach</code>.</td>
+<td style="text-align: left;"><a href="#team">Team</a> this role applies to. Required iff <code>type</code> is <code>contestant</code> or <code>coach</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -1939,7 +1939,7 @@ universities.</p>
 <p>Type name: <code>accounts</code></p>
 <p>An account used for accessing the contest, as well as information about the
 account currently accessing the API. Note that the
-<a href="contest_api.html#account">Contest API</a> also provides a <code>contests/&lt;id&gt;/account</code>
+<a href="contest_api.html#endpoints">Contest API</a> also provides a <code>contests/&lt;id&gt;/account</code>
 endpoint (singular) which returns the account of the currently authenticated
 client; this object does not appear in a Contest Package.</p>
 <p>Properties of an account object:</p>
@@ -2232,7 +2232,7 @@ base URL for the API is <a href="https://example.com/api/">https://example.com/a
 <tr>
 <td style="text-align: left;">score</td>
 <td style="text-align: left;">number</td>
-<td style="text-align: left;">Score for this judgement, between <code>0</code> and the problem&rsquo;s <code>max_score</code>. Required iff contest:scoreboard_type is <code>score</code>.</td>
+<td style="text-align: left;">Score for this judgement. At least <code>0</code> and, if the problem&rsquo;s <code>max_score</code> is set, at most <code>max_score</code>. Required iff contest:scoreboard_type is <code>score</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;">current</td>
@@ -2758,6 +2758,11 @@ tags below are used.</p>
 <td style="text-align: left;">Identical data as returned by the <a href="#contest-state">contest state</a>. This is provided here for ease of use and to guarantee the data is synchronized.</td>
 </tr>
 <tr>
+<td style="text-align: left;">problems</td>
+<td style="text-align: left;">array of problem column objects ?</td>
+<td style="text-align: left;">A list of columns of problems with their associated max scores, one per problem, in the same order as the problems in each row. Required iff contest:scoreboard_type is <code>score</code>.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rows</td>
 <td style="text-align: left;">array of scoreboard row objects</td>
 <td style="text-align: left;">A list of rows of teams with their associated scores.</td>
@@ -2769,6 +2774,28 @@ on team name within identically ranked teams. Here alphabetical ordering
 means according to the <a href="https://www.unicode.org/reports/tr10/">Unicode Collation
 Algorithm</a>, by default using the
 <code>en-US</code> locale.</p>
+<p>Properties of a problem column object:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">problem_id</td>
+<td style="text-align: left;">ID</td>
+<td style="text-align: left;">Identifier of the <a href="#problem">problem</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">max_score</td>
+<td style="text-align: left;">number</td>
+<td style="text-align: left;">Maximum score for the problem at the time of this scoreboard. Typically used to determine scoreboard cell color. Must be equal to problem:max_score if that is set; otherwise the highest score any team has for the problem in this scoreboard.</td>
+</tr>
+</tbody>
+</table>
 <p>Properties of a scoreboard row object:</p>
 <table>
 <thead>
@@ -2882,6 +2909,35 @@ Algorithm</a>, by default using the
       {&quot;problem_id&quot;:&quot;3&quot;,&quot;num_judged&quot;:2,&quot;num_pending&quot;:0,&quot;solved&quot;:true,&quot;time&quot;:&quot;0:55:00&quot;},
       {&quot;problem_id&quot;:&quot;4&quot;,&quot;num_judged&quot;:0,&quot;num_pending&quot;:0,&quot;solved&quot;:false},
       {&quot;problem_id&quot;:&quot;5&quot;,&quot;num_judged&quot;:3,&quot;num_pending&quot;:0,&quot;solved&quot;:true,&quot;time&quot;:&quot;3:25:00&quot;}
+    ]}
+  ]
+}
+</code></pre>
+<pre><code class="language-json">{
+  &quot;time&quot;: &quot;2014-06-25T14:13:07.832+01&quot;,
+  &quot;contest_time&quot;: &quot;4:13:07.832&quot;,
+  &quot;state&quot;: {
+    &quot;started&quot;: &quot;2014-06-25T10:00:00+01&quot;,
+    &quot;ended&quot;: null,
+    &quot;frozen&quot;: &quot;2014-06-25T14:00:00+01&quot;,
+    &quot;thawed&quot;: null,
+    &quot;finalized&quot;: null,
+    &quot;end_of_updates&quot;: null
+  },
+  &quot;problems&quot;: [
+    {&quot;problem_id&quot;:&quot;1&quot;,&quot;max_score&quot;:100},
+    {&quot;problem_id&quot;:&quot;2&quot;,&quot;max_score&quot;:100},
+    {&quot;problem_id&quot;:&quot;3&quot;,&quot;max_score&quot;:100},
+    {&quot;problem_id&quot;:&quot;4&quot;,&quot;max_score&quot;:100},
+    {&quot;problem_id&quot;:&quot;5&quot;,&quot;max_score&quot;:127.34}
+  ],
+  &quot;rows&quot;: [
+    {&quot;rank&quot;:1,&quot;team_id&quot;:&quot;123&quot;,&quot;score&quot;:{&quot;score&quot;:277.34,&quot;time&quot;:&quot;3:25:00&quot;},&quot;problems&quot;:[
+      {&quot;problem_id&quot;:&quot;1&quot;,&quot;num_judged&quot;:3,&quot;num_pending&quot;:1,&quot;score&quot;:0},
+      {&quot;problem_id&quot;:&quot;2&quot;,&quot;num_judged&quot;:1,&quot;num_pending&quot;:0,&quot;score&quot;:100,&quot;time&quot;:&quot;0:20:00&quot;},
+      {&quot;problem_id&quot;:&quot;3&quot;,&quot;num_judged&quot;:2,&quot;num_pending&quot;:0,&quot;score&quot;:50,&quot;time&quot;:&quot;0:55:00&quot;},
+      {&quot;problem_id&quot;:&quot;4&quot;,&quot;num_judged&quot;:0,&quot;num_pending&quot;:0,&quot;score&quot;:0},
+      {&quot;problem_id&quot;:&quot;5&quot;,&quot;num_judged&quot;:3,&quot;num_pending&quot;:0,&quot;score&quot;:127.34,&quot;time&quot;:&quot;3:25:00&quot;}
     ]}
   ]
 }

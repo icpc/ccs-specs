@@ -136,25 +136,33 @@ from the root of the repository for usage information.</p>
   &ldquo;Problems&rdquo; to &ldquo;Problem&rdquo;), renamed &ldquo;File&rdquo; to &ldquo;File reference&rdquo; and
   &ldquo;Notification object&rdquo; to &ldquo;Notification&rdquo;, and updated all cross-references
   accordingly.</li>
-<li>Added <code>score</code> field to <a href="json_format.html#runs">runs</a> for scoring contests,
+<li>Added <code>score</code> field to <a href="json_format.html#run">runs</a> for scoring contests,
   with a note that per-run scores are not well-defined for most problems.</li>
-<li>Restructured the <code>role</code> field on <a href="json_format.html#persons">persons</a> into a
+<li>Restructured the <code>role</code> field on <a href="json_format.html#person">persons</a> into a
   <code>roles</code> array of objects, each with a <code>type</code>, optional <code>title</code>, and
   optional <code>team_id</code>, to support persons with multiple roles.</li>
-<li>Added <code>coach</code> as a supported <a href="json_format.html#accounts">account</a> type.</li>
+<li>Added <code>coach</code> as a supported <a href="json_format.html#account">account</a> type.</li>
 <li>Added <code>desktop</code> and <code>webcam</code> as known <a href="json_format.html#file-reference">file reference</a>
   tags.</li>
 <li>Added <code>removed_intervals</code> to the <a href="json_format.html#contest-state">contest state</a>
   object, allowing time intervals to be marked as disregarded for scoring
   purposes. Intervals must be non-overlapping and sorted by start time.</li>
-<li>Removed <code>contest_time</code> from <a href="json_format.html#judgements">judgements</a> and
-  <a href="json_format.html#runs">runs</a>, as these values are not meaningful for scoring
+<li>Removed <code>contest_time</code> from <a href="json_format.html#judgement">judgements</a> and
+  <a href="json_format.html#run">runs</a>, as these values are not meaningful for scoring
   and would require unnecessary resending of objects when removed intervals
   change.</li>
 <li>Added <code>primary_rgb</code>, <code>primary_color</code>, <code>secondary_rgb</code>, and <code>secondary_color</code>
-  fields to <a href="json_format.html#teams">teams</a> for t-shirt color information.</li>
-<li>Added <a href="#clarification-category">clarification category</a> object and <code>category_id</code>
-  property to the <a href="#clarification">clarifications</a> object.</li>
+  fields to <a href="json_format.html#team">teams</a> for t-shirt color information.</li>
+<li>Added <a href="json_format.html#clarification-category">clarification category</a> object and <code>category_id</code>
+  property to the <a href="json_format.html#clarification">clarifications</a> object.</li>
+<li>Allow <code>max_score</code> in <a href="json_format.html#problem">problems</a> to be <code>null</code> to represent an
+  unbounded max score.</li>
+<li>Added <code>problems</code> to <a href="json_format.html#scoreboard">scoreboard</a>, giving the current
+  <code>max_score</code> of each problem. Required for <code>score</code> contests.</li>
+<li>Made <code>compiler</code> and <code>runner</code> optional for
+  <a href="json_format.html#language">languages</a>, matching the JSON schema.</li>
+<li>Removed the requirement from the <a href="ccs.html">Contest Control System</a>
+  specification that submission and clarification IDs are increasing.</li>
 </ul>
 <h2 id="references">References</h2>
 <ul>
@@ -211,5 +219,5 @@ from the root of the repository for usage information.</p>
 
 <!--
 MkDocs version : 1.6.1
-Build Date UTC : 2026-11-10 14:09:19.693527+00:00
+Build Date UTC : 2026-12-07 21:07:41.324038+00:00
 -->

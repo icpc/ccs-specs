@@ -185,7 +185,7 @@
                 <h1 id="contest-api">Contest API</h1>
 <h2 id="introduction">Introduction</h2>
 <p>This page describes an API for accessing information provided by a
-<a href="ccs_system_requirements">Contest Control System</a> (CCS) or
+<a href="ccs.html">Contest Control System</a> (CCS) or
 <a href="https://tools.icpc.global/cds/">Contest Data Server</a>.
 Such an API can be used by a multitude of clients:</p>
 <ul>
@@ -406,7 +406,7 @@ are mentioned below.</p>
 <h3 id="types-of-endpoints">Types of endpoints</h3>
 <p>The endpoints can be categorized into 4 types as follows:</p>
 <ul>
-<li>Metadata: <a href="#api-information">api</a>, <a href="#access">access</a></li>
+<li>Metadata: <a href="json_format.html#api-information">api</a>, <a href="#access">access</a></li>
 <li>Configuration: accounts, contests, judgement-types, languages, problems,
   groups, organizations, persons, teams, clarification-categories;</li>
 <li>Live data: state, submissions, judgements, runs, clarifications, awards,
@@ -436,7 +436,7 @@ NDJSON format.</p>
 <p>Note that <code>api</code>, <code>access</code>, <code>account</code>, <code>state</code>, <code>scoreboard</code>, and <code>event-feed</code>
 are singular nouns and indeed contain only a single object.</p>
 <h3 id="required-and-optional-endpoints">Required and optional endpoints</h3>
-<p>The only required endpoints are metadata: <a href="#api-information">api</a> and <a href="#access">access</a>.
+<p>The only required endpoints are metadata: <a href="json_format.html#api-information">api</a> and <a href="#access">access</a>.
 The only requirements for properties are that collections must have
 an <code>id</code> property.
 <a href="#referential-integrity">Referential integrity</a> must also be kept

@@ -343,7 +343,7 @@ problems. Beginning and end of time intervals are given in wall-clock time.
 Time intervals must not overlap.</p>
 <p>Note that removing a time interval changes the wall-clock time when the contest
 ends, as the duration of the contest in
-<a href="#importing-contest-configuration">contest.json</a> is specified in contest time.</p>
+<a href="ccs.html#importing-contest-configuration">contest.json</a> is specified in contest time.</p>
 <p>Removing the interval between time T<sub>0</sub> and T<sub>1</sub>, where
 T<sub>0</sub> ≤ T<sub>1</sub>, means that all submissions received between
 T<sub>0</sub> and T<sub>1</sub> will have the same contest time and that the
@@ -412,7 +412,7 @@ scoreboard was frozen.</p>
 specification, the CCS MUST support finalizing the contest. In addition, the
 following World Finals-specific requirements apply.</p>
 <p>After validating that the <a href="contest_api.html#scoreboard">Scoreboard</a> and
-<a href="contest_api.html#awards">Awards</a> endpoints contain the correct results,
+<a href="json_format.html#award">Awards</a> endpoints contain the correct results,
 the admin MAY finalize the contest.
 These endpoints MUST be compared with the ones exposed by the
 <a href="ccs.html#shadow-mode">Shadow CCS</a> and SHOULD also be manually sanity checked before
@@ -486,25 +486,27 @@ the Big 5 as well as SV and JE:</p>
 <h3 id="scoring-data-generation">Scoring Data Generation</h3>
 <p>In addition to all base requirements in the
 <a href="ccs.html#scoring-data-generation">Contest Control System</a> specification, a World Finals 
-CCS MUST also follow the following steps:</p>
+CCS MUST also determine the rank and the awards of each team as follows.</p>
+<p>The <em>rank</em> of a team is determined as follows:</p>
 <ol>
-<li>The <em>rank</em> of a team is then determined as follows:</li>
 <li>For teams in positions up to and including 12, the rank equals the
-      position.</li>
+   position.</li>
 <li>Teams that solved fewer problems than the median team are not ranked at all.</li>
 <li>For the remaining teams, the rank is determined by sorting the teams by
-      number of problems solved (descending).</li>
-<li>The <em>awards</em> of a team are:</li>
+   number of problems solved (descending).</li>
+</ol>
+<p>The <em>awards</em> of a team are:</p>
+<ol>
 <li><code>gold-medal</code> if rank is 1 through 4.</li>
 <li><code>silver-medal</code> if rank is 5 through 8.</li>
 <li><code>bronze-medal</code> if rank is 9 through 12.</li>
 <li><code>rank-&lt;rank&gt;</code> if rank is not 1 through 12 but the team is ranked.</li>
 <li><code>highest-honors</code> if the team is ranked and the number of problems solved
-      is at least as high as the team ranked 12.</li>
+   is at least as high as the team ranked 12.</li>
 <li><code>high-honors</code> if the team is ranked and the number of problems solved is
-      exactly one less than the team ranked 12.</li>
+   exactly one less than the team ranked 12.</li>
 <li><code>honors</code> if the team is ranked and the number of problems solved is at
-      least two less than the team ranked 12.</li>
+   least two less than the team ranked 12.</li>
 <li><code>honorable-mention</code> if the team is not ranked.</li>
 </ol>
 <h3 id="scoreboard">Scoreboard</h3>
@@ -613,7 +615,7 @@ consistent with (at least) the following return from the <code>/access</code> en
 </code></pre>
 <p>Furthermore, the CCS MUST satisfy the following:</p>
 <ul>
-<li>It MUST publish <a href="contest_api.html#runs">run</a> objects in real-time, so that
+<li>It MUST publish <a href="json_format.html#run">run</a> objects in real-time, so that
   ICPC-Live can track and publish judging progress.</li>
 </ul>
 <h4 id="access-restrictions">Access Restrictions</h4>
@@ -650,7 +652,7 @@ consistent with (at least) the following return from the <code>/access</code> en
 specification, the CCS MUST be capable of producing results data after the
 contest has ended. For World Finals use, the CCS MUST be capable of generating
 at least the following awards (via the <code>awards.json</code> file or the
-<a href="contest_api.html#awards">Awards</a> endpoint):</p>
+<a href="json_format.html#award">Awards</a> endpoint):</p>
 <ul>
 <li><code>winner</code></li>
 <li><code>gold-medal</code></li>
@@ -664,7 +666,7 @@ at least the following awards (via the <code>awards.json</code> file or the
 <p>The CCS does not have to be able to make them available during the contest.</p>
 <p>See <a href="#scoring-data-generation">Scoring Data Generation</a> for details on how the
 awards must be calculated, and the list of
-<a href="contest_api.html#known-awards">known awards</a> for additional comments.</p>
+<a href="json_format.html#known-awards">known awards</a> for additional comments.</p>
 <h2 id="documentation-requirements">Documentation Requirements</h2>
 <p>In order for a given CCS to be considered as a candidate for running the ICPC
 World Finals contest, the following documents must be submitted.</p>
@@ -680,7 +682,7 @@ World Finals contest, the following documents must be submitted.</p>
 </ul>
 <h3 id="requirements-compliance-document">Requirements Compliance Document</h3>
 <p>The CCS MUST include a <em>Requirements Compliance Document</em> in PDF format, that
-for each requirement (referenced by section number) in this document and in the
+for each requirement (referenced by section title) in this document and in the
 <a href="ccs.html">Contest Control System</a> specification confirms that the CCS conforms and
 explains how it does so. In the event that a configuration item is provided by
 using services of the underlying operating system rather than facilities
