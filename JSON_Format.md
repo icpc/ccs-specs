@@ -40,7 +40,10 @@ absolute timestamps.
 - Relative times (type **`RELTIME`** in the specification) are strings
   containing human-readable time durations, given in a slight modification of
   the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) extended time format:
-  `(-)?(h)*h:mm:ss(.uuu)?`
+  `(-)?(h)*h:mm:ss(.uuu)?`.
+  Relative times are used both for durations and for contest times.
+  A _contest time_ is the time elapsed since the start of the contest, not counting [removed intervals](#contest-state).
+  It is not defined before the start of the contest.
 - Identifiers (type **`ID`** in the specification) are given as strings
   consisting of characters `[a-zA-Z0-9_.-]` of length at most 36 and not
   starting with a `-` (dash) or `.` (dot) or ending with a `.` (dot). IDs are
@@ -975,7 +978,7 @@ Properties of a submission object:
 | team\_id      | ID ?            | Identifier of the [team](#team) that made the submission. Submissions without a `team_id` cannot affect the scoreboard.
 | account\_id   | ID ?            | Identifier of the [account](#account) that made the submission.
 | time          | TIME            | Timestamp of when the submission was made.
-| contest\_time | RELTIME         | Contest relative time when the submission was made.
+| contest\_time | RELTIME ?       | Contest relative time when the submission was made. `null` if this was before the start of the contest.
 | entry\_point  | string ?        | Code entry point for specific languages.
 | files         | array of FILE   | Submission files, contained at the root of the archive. Only allowed mime type is application/zip. Only exactly one archive is allowed.
 | reaction      | array of FILE ? | Reaction video from team's webcam. Only allowed mime types are video/\* or application/vnd.apple.mpegurl.
@@ -1121,7 +1124,7 @@ Properties of a clarification message object:
 | category\_id   | ID ?             | Identifier of the associated [clarification category](#clarification-category)
 | text           | string           | Question or reply text.
 | time           | TIME             | Time of the question/reply.
-| contest\_time  | RELTIME          | Contest time of the question/reply.
+| contest\_time  | RELTIME ?        | Contest time of the question/reply. `null` if this was before the start of the contest.
 
 The recipients of a clarification are the union of `to_team_ids` and `to_group_ids`.  A clarification is sent to all teams if `from_team_id`, `to_team_ids` and `to_group_ids` are null.  Note that if `from_team_id` is not `null`, then both `to_team_ids` and `to_group_ids` must be `null`. That is, teams cannot send messages to other teams or groups.
 
@@ -1225,7 +1228,7 @@ Properties of a commentary object:
 | :-------------- | :-------------- | :----------
 | id              | ID              | Identifier of the commentary.
 | time            | TIME            | Time of the commentary message.
-| contest\_time   | RELTIME         | Contest time of the commentary message.
+| contest\_time   | RELTIME ?       | Contest time of the commentary message. `null` if this was before the start of the contest.
 | message         | string          | Commentary message text. May contain special tags referring to objects using the format `{<type-name>:<object ID>}`. This is most commonly used for references to [teams](#team) and [problems](#problem) as `{teams:<team ID>}` and `{problems:<problem ID>}` respectively.
 | tags            | array of string | JSON array of tags describing the message.
 | source\_id      | ID ?            | Source [person](#person) of the commentary message.
