@@ -127,7 +127,7 @@ the value in its `tags` property array.
 
 Some contests are run with multiple systems that provide a Contest API. One
 example of this is a contest run with a primary and
-[shadow](ccs_system_requirements#shadow-mode) CCS. Typically in these cases
+[shadow](ccs#shadow-mode) CCS. Typically in these cases
 there is relationship between the systems or a lot of common data, so it makes
 sense to merge the data into a single package.
 
