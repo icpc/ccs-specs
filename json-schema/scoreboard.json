@@ -9,6 +9,7 @@
 		"time": { "$ref": "common.json#/abstime" },
 		"contest_time": { "$ref": "common.json#/reltime" },
 		"state": { "$ref": "state.json#" },
+		"scoreboard_type": { "enum": ["pass-fail", "score", "score-time"] },
 		"rows": {
 			"type": "array",
 			"uniqueItems": true,
@@ -37,39 +38,6 @@
 									{ "type": "null" }
 								]
 							}
-						},
-						"oneOf": [
-							{
-								"required": ["num_solved", "total_time"],
-								"not": { "required": ["score"] }
-							},
-							{
-								"not": { "required": ["num_solved", "total_time"] },
-								"required": ["score"]
-							}
-						],
-						"if": {
-							"properties": { "num_solved": { "const": 0 } }
-						},
-						"then": {
-							"oneOf": [
-								{
-									"not": { "required": ["time"] }
-								},
-								{
-									"time": { "type": "null" }
-								}
-							]
-						},
-						"else": {
-							"allOf": [
-								{
-									"required": ["time"]
-								},
-								{
-									"time": { "type": "integer" }
-								}
-							]
 						},
 						"$comment": "ANCHOR_TO_INSERT_REQUIRE_STRICT_PROPERTIES"
 					},
@@ -126,6 +94,100 @@
 			}
 		}
 	},
-	"required": ["time", "contest_time", "state", "rows"],
+	"allOf": [
+		{
+			"if": {
+				"properties": { "scoreboard_type": { "enum": ["pass-fail"] } },
+				"required": ["scoreboard_type"]
+			},
+			"then": {
+				"properties": {
+					"rows": {
+						"items": {
+							"properties": {
+								"score": {
+									"required": ["num_solved", "total_time"],
+									"not": { "required": ["score"] },
+									"if": { "properties": { "num_solved": { "const": 0 } } },
+									"then": { "properties": { "time": { "type": "null" } } },
+									"else": {
+										"required": ["time"],
+										"properties": { "time": { "$ref": "common.json#/posreltime" } }
+									}
+								},
+								"problems": {
+									"items": { "required": ["solved"], "not": { "required": ["score"] } }
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		{
+			"if": {
+				"properties": { "scoreboard_type": { "enum": ["score"] } },
+				"required": ["scoreboard_type"]
+			},
+			"then": {
+				"properties": {
+					"rows": {
+						"items": {
+							"properties": {
+								"score": {
+									"required": ["score"],
+									"not": {
+										"anyOf": [
+											{ "required": ["num_solved"] },
+											{ "required": ["total_time"] }
+										]
+									},
+									"properties": { "time": { "type": "null" } }
+								},
+								"problems": {
+									"items": { "required": ["score"], "not": { "required": ["solved"] } }
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		{
+			"if": {
+				"properties": { "scoreboard_type": { "enum": ["score-time"] } },
+				"required": ["scoreboard_type"]
+			},
+			"then": {
+				"properties": {
+					"rows": {
+						"items": {
+							"properties": {
+								"score": {
+									"required": ["score"],
+									"not": {
+										"anyOf": [
+											{ "required": ["num_solved"] },
+											{ "required": ["total_time"] }
+										]
+									},
+									"if": { "properties": { "score": { "const": 0 } } },
+									"then": { "properties": { "time": { "type": "null" } } },
+									"else": {
+										"required": ["time"],
+										"properties": { "time": { "$ref": "common.json#/posreltime" } }
+									}
+								},
+								"problems": {
+									"items": { "required": ["score"], "not": { "required": ["solved"] } }
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	],
+	"required": ["time", "contest_time", "state", "scoreboard_type", "rows"],
 	"$comment": "ANCHOR_TO_INSERT_REQUIRE_STRICT_PROPERTIES"
 }
