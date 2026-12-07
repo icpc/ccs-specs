@@ -16,7 +16,10 @@
 			"type": "number",
 			"multipleOf": 0.001,
 			"minimum": 0
-		}
+		},
+		"team_output": { "$ref": "common.json#/filerefsornull" },
+		"judge_message": { "$ref": "common.json#/filerefsornull" },
+		"diff": { "$ref": "common.json#/filerefsornull" }
 	},
 	"required": ["id", "judgement_id", "ordinal", "judgement_type_id", "time", "contest_time"],
 	"$comment": "ANCHOR_TO_INSERT_REQUIRE_STRICT_PROPERTIES"
