@@ -13,6 +13,15 @@
 			"type": "number",
 			"minimum": 0
 		},
+		"subtask_scores": {
+			"oneOf": [
+				{
+					"type": "array",
+					"items": { "type": "number", "minimum": 0 }
+				},
+				{ "type": "null" }
+			]
+		},
 		"current": { "type": [ "boolean", "null" ] },
 		"start_time": { "$ref": "common.json#/abstime" },
 		"end_time": { "$ref": "common.json#/abstimeornull" },

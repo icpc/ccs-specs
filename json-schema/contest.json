@@ -17,7 +17,7 @@
 		"scoreboard_type": { "enum": ["pass-fail", "score", "score-time"] },
 		"ruleset": {
 			"oneOf": [
-				{ "enum": [ "icpc", "best", "best-latest" ] },
+				{ "enum": [ "icpc", "best", "best-latest", "best-subtask", "best-subtask-latest" ] },
 				{ "type": "null" }
 			]
 		},
