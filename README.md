@@ -70,6 +70,8 @@ This is the draft of some future version of the CCS specification.
   `max_score` of each problem. Required for `score` contests.
 - Made `compiler` and `runner` optional for
   [languages](json_format#language), matching the JSON schema.
+- Removed the requirement from the [Contest Control System](ccs)
+  specification that submission and clarification IDs are increasing.
 
 ## References
 
