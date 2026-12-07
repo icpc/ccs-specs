@@ -550,8 +550,8 @@ Properties of a language object:
 | entry\_point\_required | boolean          | Whether the language requires an entry point.
 | entry\_point\_name     | string ?         | The name of the type of entry point, such as "Main class" or "Main file". Required iff entry_point_required is `true`.
 | extensions             | array of string  | File extensions for the language.
-| compiler               | Command object   | Command used for compiling submissions.
-| runner                 | Command object   | Command used for running submissions. Relevant e.g. for interpreted languages and languages running on a VM.
+| compiler               | Command object ? | Command used for compiling submissions.
+| runner                 | Command object ? | Command used for running submissions. Relevant e.g. for interpreted languages and languages running on a VM.
 
 Properties of a Command object:
 
