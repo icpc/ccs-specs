@@ -679,21 +679,21 @@ Properties of a problem object:
 Type name: `groups`
 
 A grouping of teams. At the World Finals these are the super regions; at other contests these
-may be the different sites, divisions, or types of contestants.
+may be the different sites or types of teams.
 
 Teams may belong to multiple groups. For instance, there may be a group for each site, a group for
 university teams, a group for corporate teams, and a group for ICPC-eligible teams. Teams could
 belong to two or three of these.
-When there are different kinds of groups for different purposes (e.g. sites vs divisions), each
+When there are different kinds of groups for different purposes (e.g. sites vs roles), each
 group or set of groups should have a different type property
-(e.g. `"type":"site"` and `"type":"division"`).
+(e.g. `"type":"site"` and `"type":"role"`).
 
 Groups must exist for any combination of teams that must be ranked on a
 [group scoreboard](contest_api#group-scoreboard), which means groups may be created for combinations of
-other groups. For instance, if there is a requirement to show a scoreboard for teams in each of `D`
-divisions at every one of `S` sites, then in addition to the `D` + `S` groups there will also be
-`D`x`S` combined/product groups. It is recommended that these groups have a type like
-`"type":"<group1>-<group2>"`, e.g. `"type":"site-division"`.
+other groups. For instance, if there is a requirement to show a scoreboard for teams in each of `R`
+roles at every one of `S` sites, then in addition to the `R` + `S` groups there will also be
+`R`x`S` combined/product groups. It is recommended that these groups have a type like
+`"type":"<group1>-<group2>"`, e.g. `"type":"site-role"`.
 
 Properties of a group object:
 
@@ -713,19 +713,22 @@ of a group matches.
 
 | Type  | Description
 | :---- | :----------
-| site  | A physical location where teams are competing, e.g. the "Hawaii site". Teams generally should not be in more than one group of this type.
+| site  | A physical location where teams are competing, e.g. "Lund University". Teams generally should not be in more than one group of this type.
+| region | A geographic region that teams represent, e.g. the super regions at the World Finals. Teams generally should not be in more than one group of this type.
 
 #### Examples
 
 ```json
 [
-  {"id":"asia-74324325532","icpc_id":"7593","name":"Asia"}
+  {"id":"asia-74324325532","icpc_id":"7593","name":"Asia","type":"region"}
 ]
 ```
 
 ```json
 [
-  {"id":"42425","name":"Division 2","type":"division"}
+  {"id":"first-year","name":"First-year teams"},
+  {"id":"lund","name":"Lund University","type":"site"},
+  {"id":"lund-sponsors","name":"Sponsors at Lund University","type":"site-role"}
 ]
 ```
 
